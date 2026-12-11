@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — "the lights go down"
+   Change the look of the whole app here.
+   ========================================================================== */
+@theme {
+  /* Surfaces: near-black base, layered upward */
+  --color-bg: #07070a;
+  --color-surface: #0e0e13;
+  --color-surface-2: #15151c;
+  --color-surface-3: #1e1e27;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  /* Text */
+  --color-fg: #f5f2eb;
+  --color-muted: #a8a39a;
+  --color-subtle: #85807a; /* 5.2:1 on bg, enough for small text */
+
+  /* Projector-light accent (primary actions) */
+  --color-accent: #f2b544;
+  --color-accent-strong: #ffcd6b;
+  --color-accent-ink: #1a1204;
+
+  /* Cool secondary, used sparingly */
+  --color-cool: #8c7dff;
+
+  /* Feedback */
+  --color-danger: #ff6464;
+  --color-success: #3fd99a;
+  --color-warning: #ffb547;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(3rem, 9vw, 8rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.04em;
+  --text-display: clamp(2.25rem, 5.5vw, 4.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.5rem, 3vw, 2.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+
+  /* Motion curves (mirrors src/theme/motion.ts) */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Depth & light */
+  --shadow-glow: 0 0 0 1px rgb(242 181 68 / 0.35), 0 10px 40px -8px rgb(242 181 68 / 0.5);
+  --shadow-panel: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 30px 80px -24px rgb(0 0 0 / 0.85);
+
+  /* Animations */
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-grain: grain 0.8s steps(6) infinite;
+  --animate-flicker: flicker 4s linear infinite;
+  --animate-kenburns: kenburns 28s ease-in-out infinite alternate;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+
+  @keyframes kenburns {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+  }
+  @keyframes pulse-ring {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.8); opacity: 0; }
+  }
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollcue {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    41% { opacity: 1; }
+    42% { opacity: 0.55; }
+    43% { opacity: 1; }
+    77% { opacity: 1; }
+    78% { opacity: 0.7; }
+    79.5% { opacity: 1; }
+  }
+  @keyframes marquee-y {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-6%, 4%); }
+    40% { transform: translate(4%, -8%); }
+    60% { transform: translate(-10%, 6%); }
+    80% { transform: translate(8%, 10%); }
+    100% { transform: translate(-4%, -4%); }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+@utility glass {
+  background-color: rgb(18 18 24 / 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+@utility glass-strong {
+  background-color: rgb(20 20 27 / 0.82);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--color-line-strong);
+}
+
+@utility text-gold {
+  background-image: linear-gradient(100deg, #ffe2a3 0%, #f2b544 45%, #d98a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility skeleton {
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.03) 0%, rgb(255 255 255 / 0.08) 50%, rgb(255 255 255 / 0.03) 100%);
+  background-size: 200% 100%;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    /* Decorative glows and full-bleed rails may poke past the edge; never let that scroll sideways.
+       clip (not hidden) keeps position: sticky working. */
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.12);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / 0.22); }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Reduced motion: keep fades, drop movement and loops */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

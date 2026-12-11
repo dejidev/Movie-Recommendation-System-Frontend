@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Community — Discover, recommend & discuss films</title>
+    <meta name="description" content="Find your next film, see where to watch it legally, recommend what you love and talk about it with people who care about movies." />
+    <meta name="theme-color" content="#07070a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Sharing previews. Add an og:image (1200×630 PNG/JPG) once the site has a public URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Movie Community" />
+    <meta property="og:title" content="Movie Community — Discover, recommend & discuss films" />
+    <meta property="og:description" content="Find your next film, see where to watch it legally, recommend what you love and talk about it." />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Start the connections the first screen needs: posters and the API. -->
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="%VITE_API_URL%" crossorigin="use-credentials" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

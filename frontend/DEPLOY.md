@@ -12,6 +12,8 @@ The frontend is a static single-page app: `npm run build` produces `dist/`, whic
 
 These values are baked into the build. Changing one means rebuilding.
 
+`.env.production` already holds the production values (API `https://backend-refresh.vercel.app`, `VITE_AUTH_MODE=bearer`), and `npm run build` picks them up automatically. Variables set on the host override the file.
+
 ## 2. SPA fallback (required)
 
 Every path must serve `index.html`, or deep links break. That includes the email links `/verify-email/:token` and `/reset-password/:token`, which must stay at exactly those paths.

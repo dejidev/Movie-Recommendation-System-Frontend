@@ -22,6 +22,8 @@ type GoogleId = {
       shape?: 'rectangular' | 'pill' | 'circle' | 'square'
       logo_alignment?: 'left' | 'center'
       width?: number
+      /** Called when the button is clicked, before Google opens its window. */
+      click_listener?: () => void
     },
   ): void
   cancel(): void
